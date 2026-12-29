@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Red Ranch 66 — Гриль • Бар • Салун</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0f0b09;
+      --chalk-bg: #14100d;
+      --burgundy: #5a1620;
+      --burgundy-light: #721d29;
+      --bronze: #a67c52;
+      --text-main: #e4d8c8;
+      --text-muted: #b09f8e;
+      --chalk-line: rgba(228, 216, 200, 0.24);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      color-scheme: dark;
+      font-family: 'Montserrat', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 20;
+      padding: 12px 0;
+      background: #0f0b09;
+      border-bottom: 1px solid rgba(166, 124, 82, 0.28);
+    }
+
+    .nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-group {
+      display: flex;
+      list-style: none;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-group.left { justify-content: flex-end; }
+    .nav-group.right { justify-content: flex-start; }
+
+    .nav-group a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.9px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .nav-group a:hover { color: var(--bronze); }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-line {
+      width: 32px;
+      height: 1px;
+      background: var(--bronze);
+      opacity: 0.7;
+    }
+
+    .logo-text { text-align: center; }
+
+    .logo-title {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--bronze);
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .logo-sub {
+      display: block;
+      font-size: 0.56rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 56px 0 64px;
+      background-image: url('https://i.postimg.cc/T35MBz2c/CB9EFD6D-E134-45C5-B95A-538E7C434717.png');
+      background-size: cover;
+      background-position: center 40%;
+      background-repeat: no-repeat;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(90, 22, 32, 0.28) 0%, rgba(15, 11, 9, 0.78) 70%, rgba(15, 11, 9, 0.96) 100%),
+        linear-gradient(180deg, rgba(15, 11, 9, 0.65) 0%, rgba(15, 11, 9, 0.3) 45%, rgba(15, 11, 9, 0.96) 100%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 44px;
+    }
+
+    .hero-slogan {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      font-weight: 500;
+      line-height: 1.18;
+      color: var(--text-main);
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.8);
+      margin-bottom: 28px;
+    }
+
+    .btn-saloon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      background: rgba(90, 22, 32, 0.92);
+      color: var(--text-main);
+      border: 1px solid var(--bronze);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      clip-path: polygon(
+        10px 0, calc(100% - 10px) 0,
+        100% 10px, 100% calc(100% - 10px),
+        calc(100% - 10px) 100%, 10px 100%,
+        0 calc(100% - 10px), 0 10px
+      );
+    }
+
+    .btn-saloon:disabled { opacity: 0.65; cursor: wait; }
+    .btn-saloon .arrow { color: var(--bronze); font-size: 1.2rem; }
+
+    .hero-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(290px, 86%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .divider {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--bronze), transparent);
+    }
+
+    .diamond {
+      width: 8px;
+      height: 8px;
+      border: 1px solid var(--bronze);
+      transform: rotate(45deg);
+    }
+
+    .scroll-text {
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .scroll-arrow { font-size: 1.1rem; color: var(--bronze); line-height: 1; }
+
+    .chalk-section { padding: 28px 0 56px; }
+
+    .chalk-board {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(228, 216, 200, 0.05), transparent 65%),
+        var(--chalk-bg);
+      border: 4px solid #2b1d15;
+      outline: 1px solid var(--bronze);
+      border-radius: 14px;
+      padding: 32px 22px;
+    }
+
+    .chalk-header, .section-head { text-align: center; margin-bottom: 20px; }
+
+    .chalk-header h2, .section-head h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .section-head p { margin-top: 12px; font-size: 0.9rem; color: var(--text-muted); }
+
+    .chalk-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .chalk-tab {
+      background: rgba(15, 11, 9, 0.55);
+      color: var(--text-muted);
+      border: 1px dashed var(--chalk-line);
+      padding: 10px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .chalk-tab.active {
+      color: var(--text-main);
+      background: var(--burgundy);
+      border-style: solid;
+      border-color: var(--bronze);
+    }
+
+    .chalk-panel { display: none; }
+    .chalk-panel.active {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .chalk-item { padding-bottom: 14px; border-bottom: 1px dashed var(--chalk-line); }
+    .chalk-row { display: flex; justify-content: space-between; gap: 12px; }
+    .chalk-row h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.32rem; }
+    .chalk-row span { color: var(--bronze); font-weight: 600; white-space: nowrap; }
+    .chalk-meta { font-size: 0.76rem; color: var(--bronze); margin: 2px 0 6px; }
+    .chalk-item p { font-size: 0.86rem; line-height: 1.48; color: var(--text-muted); }
+
+    .booking-section { padding: 12px 0 56px; }
+
+    .booking-card {
+      background: var(--chalk-bg);
+      border: 1px solid rgba(166, 124, 82, 0.35);
+      border-radius: 14px;
+      padding: 28px 20px;
+      overflow: hidden;
+    }
+
+    .booking-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    @media (min-width: 720px) {
+      .booking-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      width: 100%;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .field input,
+    .field select {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      height: 46px;
+      padding: 10px 14px;
+      background-color: #0f0b09;
+      color: var(--text-main);
+      -webkit-text-fill-color: var(--text-main);
+      border: 1px solid rgba(166, 124, 82, 0.35);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      -webkit-appearance: none;
+      appearance: none;
+      text-align: left;
+    }
+
+    .busy-slots {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.75rem;
+      color: var(--bronze);
+      text-transform: none;
+      letter-spacing: 0.2px;
+    }
+
+    .booking-submit {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .booking-status { font-size: 0.84rem; color: var(--bronze); }
+    .booking-status.is-error { color: #e06c75; }
+
+    .booking-log-wrap {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--chalk-line);
+    }
+
+    .booking-log-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    .clear-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(166, 124, 82, 0.45);
+      background: transparent;
+      color: var(--text-main);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .booking-log { list-style: none; display: grid; gap: 8px; }
+    .booking-log li {
+      display: grid;
+      gap: 2px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(15, 11, 9, 0.75);
+      border: 1px solid rgba(166, 124, 82, 0.2);
+      font-size: 0.86rem;
+    }
+    .log-meta { font-size: 0.76rem; color: var(--text-muted); }
+
+    .contacts-section { padding: 0 0 64px; }
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .contact-box {
+      background: rgba(20, 16, 13, 0.85);
+      border-top: 2px solid var(--bronze);
+      border-radius: 10px;
+      padding: 22px 20px;
+    }
+
+    .contact-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; color: var(--bronze); margin-bottom: 8px; }
+    .contact-box p { font-size: 0.9rem; line-height: 1.5; }
+    .contact-box .muted { color: var(--text-muted); font-size: 0.82rem; margin-top: 6px; }
+    .contact-box a { color: var(--text-main); text-decoration: none; border-bottom: 1px dashed rgba(166, 124, 82, 0.55); }
+
+    .site-footer {
+      border-top: 1px solid rgba(166, 124, 82, 0.25);
+      padding: 22px 0;
+      background: #0b0806;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--bronze); text-transform: uppercase; }
+
+    @media (max-width: 780px) {
+      .nav { grid-template-columns: 1fr; justify-items: center; gap: 6px; }
+      .logo-line { display: none; }
+      .nav-group { justify-content: center; gap: 14px; }
+      .chalk-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .chalk-board, .booking-card { padding: 22px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <ul class="nav-group left">
+        <li><a href="#hero">Главная</a></li>
+        <li><a href="#chalk-menu">Меню</a></li>
+      </ul>
+
+      <a href="#hero" class="logo">
+        <span class="logo-line"></span>
+        <div class="logo-text">
+          <span class="logo-title">Red Ranch 66</span>
+          <span class="logo-sub">гриль • бар • салун</span>
+        </div>
+        <span class="logo-line"></span>
+      </a>
+
+      <ul class="nav-group right">
+        <li><a href="#booking">Бронь</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content container">
+        <p class="hero-slogan">Атмосфера уюта<br>и настоящего вкуса</p>
+
+        <a href="#chalk-menu" class="btn-saloon">
+          Ознакомиться с меню <span class="arrow">›</span>
+        </a>
+
+        <div class="hero-bottom">
+          <div class="divider"><span class="diamond"></span></div>
+          <span class="scroll-text">Листайте вниз</span>
+          <span class="scroll-arrow">⌄</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="chalk-menu" class="chalk-section">
+      <div class="container">
+        <div class="chalk-board">
+          <div class="chalk-header">
+            <h2>Меню на мелу</h2>
+            <div class="divider"><span class="diamond"></span></div>
+          </div>
+
+          <div class="chalk-tabs">
+            <button type="button" class="chalk-tab active" data-tab="bar">Бар (11)</button>
+            <button type="button" class="chalk-tab" data-tab="snacks">Закуски и сеты (5)</button>
+            <button type="button" class="chalk-tab" data-tab="hot">Горячее и супы (5)</button>
+            <button type="button" class="chalk-tab" data-tab="burgers">Бургеры и салаты (4)</button>
+            <button type="button" class="chalk-tab" data-tab="desserts">Десерты (4)</button>
+          </div>
+
+          <div id="bar" class="chalk-panel active">
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Ранчо Красный Эль</h4><span>410 ₽</span></div>
+              <div class="chalk-meta">500 мл</div>
+              <p>Плотный янтарный разлив с лёгкой жжёной карамелью и сухим хмелевым хвостом.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Пыльный Пшеничный</h4><span>430 ₽</span></div>
+              <div class="chalk-meta">500 мл</div>
+              <p>Мутный сорт с мягкой пеной, цедрой и пряным зерновым финишем.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Светлый Тракт</h4><span>410 ₽</span></div>
+              <div class="chalk-meta">500 мл</div>
+              <p>Чистый лагер без лишней сладости, хорошо освежает после мяса.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Тёмный Кольт</h4><span>470 ₽</span></div>
+              <div class="chalk-meta">500 мл</div>
+              <p>Тёмный разлив с тостами, какао и сдержанной горчинкой.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Медовуха Заката</h4><span>490 ₽</span></div>
+              <div class="chalk-meta">500 мл</div>
+              <p>Тёплая медовая подача с пряным шлейфом для долгих посиделок.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Настойки Стойки</h4><span>210 ₽</span></div>
+              <div class="chalk-meta">50 мл</div>
+              <p>Авторские шоты на выбор: от обжигающих пряных до кислых ягодных.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Малиновый Джин-Шот</h4><span>250 ₽</span></div>
+              <div class="chalk-meta">50 мл</div>
+              <p>Можжевеловая база с резкой малиновой кислинкой.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Глинтвейн «Шпоры»</h4><span>550 ₽</span></div>
+              <div class="chalk-meta">250 мл</div>
+              <p>Горячее вино с коньяком, цитрусом, гвоздикой и мёдом.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Ранчо-Пирог</h4><span>550 ₽</span></div>
+              <div class="chalk-meta">250 мл</div>
+              <p>Коктейль на джине с печёным яблоком, ванилью и корицей.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Ежевичная Сангрия</h4><span>570 ₽</span></div>
+              <div class="chalk-meta">200 мл</div>
+              <p>Винный микс с тёмной ягодой и сухим послевкусием.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Облепиховый Пунш</h4><span>490 ₽</span></div>
+              <div class="chalk-meta">600 мл • б/а</div>
+              <p>Густой горячий чай с облепихой, апельсином и специями.</p>
+            </div>
+          </div>
+
+          <div id="snacks" class="chalk-panel">
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Пир «Крылья и Дым»</h4><span>1800 ₽</span></div>
+              <div class="chalk-meta">900 г</div>
+              <p>Большая доска на компанию: жареная птица, картофель и три соуса с характером.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Пир «Улов 66»</h4><span>2550 ₽</span></div>
+              <div class="chalk-meta">900 г</div>
+              <p>Хрустящий морской набор в панировке с цитрусовыми и острыми соусами.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Тар-тар «Мрамор»</h4><span>690 ₽</span></div>
+              <div class="chalk-meta">140 г</div>
+              <p>Рубленая говядина с острой заправкой, зеленью и подсушенным хлебом.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Мозговая кость на углях</h4><span>570 ₽</span></div>
+              <div class="chalk-meta">100 г</div>
+              <p>Запечённая кость с сырной корочкой, чесноком и ломтями хлеба.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Крокеты «Пламя Сыра»</h4><span>590 ₽</span></div>
+              <div class="chalk-meta">200 г</div>
+              <p>Горячие брусочки моцареллы в хрусте с кисло-сладким ягодным соусом.</p>
+            </div>
+          </div>
+
+          <div id="hot" class="chalk-panel">
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Рёбра «Красный Дым»</h4><span>770 ₽</span></div>
+              <div class="chalk-meta">380 г</div>
+              <p>Свиные рёбра в липкой глазури барбекю с акцентом на костёр.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Чак-ролл на решётке</h4><span>1900 ₽</span></div>
+              <div class="chalk-meta">300 г</div>
+              <p>Волокнистый стейк с плотным мясным вкусом и прожаркой под настроение.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Солянка мясная</h4><span>630 ₽</span></div>
+              <div class="chalk-meta">330 г</div>
+              <p>Наваристая, кислая и острая, с копчёностями, оливками и лимоном.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Медальоны «Прерия»</h4><span>890 ₽</span></div>
+              <div class="chalk-meta">380 г</div>
+              <p>Свинина с деревенским картофелем, соленьями и грибным соусом.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Крем-суп из тыквы с креветками</h4><span>590 ₽</span></div>
+              <div class="chalk-meta">300 г</div>
+              <p>Густая пряная тыква, уравновешенная обжаренными креветками.</p>
+            </div>
+          </div>
+
+          <div id="burgers" class="chalk-panel">
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Халапеньо-Бургер</h4><span>790 ₽</span></div>
+              <div class="chalk-meta">320 г</div>
+              <p>Сочная котлета, тянущийся чеддер, острый перец и чесночный соус.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Трюфельный Бургер</h4><span>740 ₽</span></div>
+              <div class="chalk-meta">320 г</div>
+              <p>Классика с говядиной, маринованным огурцом и грибным ароматом.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Тёплый салат с беконом</h4><span>590 ₽</span></div>
+              <div class="chalk-meta">210 г</div>
+              <p>Копчёный бекон, вырезка, хрустящие овощи и горчичная заправка.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Хрустящий баклажан</h4><span>540 ₽</span></div>
+              <div class="chalk-meta">220 г</div>
+              <p>Обжаренные дольки с томатами и кисло-острой глазурью.</p>
+            </div>
+          </div>
+
+          <div id="desserts" class="chalk-panel">
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Штрудель с пломбиром</h4><span>470 ₽</span></div>
+              <div class="chalk-meta">210 г</div>
+              <p>Тёплая слоёная начинка против холодного шарика ванили.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Чизкейк «Старый Дом»</h4><span>430 ₽</span></div>
+              <div class="chalk-meta">150 г</div>
+              <p>Плотный сливочный кусок без лишней приторности.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Какао-морковный торт</h4><span>410 ₽</span></div>
+              <div class="chalk-meta">150 г</div>
+              <p>Влажный пряный бисквит с тёмным какао.</p>
+            </div>
+            <div class="chalk-item">
+              <div class="chalk-row"><h4>Пломбир с топпингом</h4><span>350 ₽</span></div>
+              <div class="chalk-meta">130 г</div>
+              <p>Простое холодное завершение вечера.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+      <div class="container">
+        <div class="booking-card">
+          <div class="section-head">
+            <h2>Бронь стола</h2>
+            <div class="divider"><span class="diamond"></span></div>
+            <p>Оставьте заявку — бронь запишется в таблицу Bookings и сохранится в локальном журнале.</p>
+          </div>
+
+          <form id="booking-form" class="booking-form" novalidate>
+            <label class="field">
+              <span>Имя</span>
+              <input type="text" name="name" placeholder="Алексей" required />
+            </label>
+
+            <label class="field">
+              <span>Ваш телефон</span>
+              <input type="tel" name="phone" placeholder="+7 (900) 000-00-00" required />
+            </label>
+
+            <label class="field">
+              <span>Дата</span>
+              <input type="date" name="date" required />
+            </label>
+
+            <label class="field">
+              <span>Время</span>
+              <input type="time" name="time" value="20:00" required />
+              <small id="busy-slots" class="busy-slots" aria-live="polite"></small>
+            </label>
+
+            <label class="field">
+              <span>Гостей</span>
+              <select name="guests">
+                <option value="2">2 гостя</option>
+                <option value="4" selected>4 гостя</option>
+                <option value="6">6 гостей</option>
+                <option value="8+">Компания 8+</option>
+              </select>
+            </label>
+
+            <div class="booking-submit">
+              <button type="submit" class="btn-saloon">
+                Забронировать столик <span class="arrow">›</span>
+              </button>
+              <span id="booking-status" class="booking-status" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <div class="booking-log-wrap">
+            <div class="booking-log-head">
+              <span>Последние заявки (локально)</span>
+              <button type="button" id="clear-bookings" class="clear-btn">Очистить</button>
+            </div>
+            <ul id="booking-log" class="booking-log"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" class="contacts-section">
+      <div class="container contacts-grid">
+        <div class="contact-box">
+          <h3>Адрес и вход</h3>
+          <p>г. Примерск, ул. Пыльного Тракта, 66</p>
+          <p class="muted">Вымышленный адрес для примера; посадка за баром и в зале.</p>
+        </div>
+
+        <div class="contact-box">
+          <h3>Часы работы</h3>
+          <p>Пн–Чт: 14:00 — 00:00</p>
+          <p>Пт–Вс: 14:00 — 03:00</p>
+        </div>
+
+        <div class="contact-box">
+          <h3>Связь</h3>
+          <p><a href="tel:+78005550166">+7 (800) 555-01-66</a></p>
+          <p class="muted">Бронь через форму на сайте или по телефону.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Red Ranch 66</span>
+      <span class="footer-note">Гриль • Бар • Салун — демо-проект для портфолио</span>
+      <span class="footer-copy">© 2026</span>
+    </div>
+  </footer>
+
+  <script>
+    const BOOKING_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwAy-xbDPzZ837ee7StunFh2pkOyrgpMzINjKJQ8IxcsfxjMqznJpgY9e_N8UhsR8y4/exec';
+    const STORAGE_KEY = 'red_ranch_66_bookings';
+    const VENUE_NAME = 'Red Ranch 66';
+    const SOURCE_NAME = 'red-ranch-web';
+
+    const tabs = document.querySelectorAll('.chalk-tab');
+    const panels = document.querySelectorAll('.chalk-panel');
+
+    function openTab(tabName) {
+      tabs.forEach((t) => t.classList.toggle('active', t.dataset.tab === tabName));
+      panels.forEach((p) => p.classList.toggle('active', p.id === tabName));
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => openTab(tab.dataset.tab));
+    });
+
+    const bookingForm = document.getElementById('booking-form');
+    const bookingStatus = document.getElementById('booking-status');
+    const busySlotsEl = document.getElementById('busy-slots');
+    const bookingLog = document.getElementById('booking-log');
+    const clearBookingsBtn = document.getElementById('clear-bookings');
+
+    let bookedTimesForDate = new Set();
+
+    function setStatus(text, isError = false) {
+      if (!bookingStatus) return;
+      bookingStatus.textContent = text;
+      bookingStatus.classList.toggle('is-error', isError);
+    }
+
+    function isOpenAt(dateStr, timeStr) {
+      if (!dateStr || !timeStr) return false;
+      const [hours, minutes] = timeStr.split(':').map(Number);
+      if (Number.isNaN(hours) || Number.isNaN(minutes)) return false;
+
+      const mins = hours * 60 + minutes;
+      const day = new Date(`${dateStr}T00:00:00`).getDay();
+      const isWeekend = day === 0 || day === 5 || day === 6;
+
+      if (mins >= 14 * 60) return true;
+      if (isWeekend && mins <= 3 * 60) return true;
+      return false;
+    }
+
+    function readBookings() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveBookings(items) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch {}
+    }
+
+    function renderBookings() {
+      if (!bookingLog) return;
+      const items = readBookings();
+      bookingLog.innerHTML = '';
+
+      if (!items.length) {
+        const li = document.createElement('li');
+        li.innerHTML = '<span class="log-meta">Пока нет заявок. Отправьте форму выше для проверки.</span>';
+        bookingLog.appendChild(li);
+        return;
+      }
+
+      items.forEach((item) => {
+        const li = document.createElement('li');
+        const main = document.createElement('span');
+        main.textContent = `${item.name} • ${item.date}, ${item.time} • ${item.guests}`;
+
+        const meta = document.createElement('span');
+        meta.className = 'log-meta';
+        meta.textContent = `${item.phone} — ${item.transport}`;
+
+        li.append(main, meta);
+        bookingLog.appendChild(li);
+      });
+    }
+
+    async function fetchBookedTimes(dateStr) {
+      if (!dateStr || !BOOKING_ENDPOINT) return new Set();
+      try {
+        const url = `${BOOKING_ENDPOINT}?action=slots&date=${encodeURIComponent(dateStr)}`;
+        const res = await fetch(url, { method: 'GET' });
+        if (!res.ok) return new Set();
+        const json = await res.json();
+        const times = Array.isArray(json.bookedTimes) ? json.bookedTimes : [];
+        return new Set(times.map((t) => String(t).trim().slice(0, 5)));
+      } catch {
+        return new Set();
+      }
+    }
+
+    function updateBusyHint(dateStr, slotsSet) {
+      if (!busySlotsEl) return;
+      if (!slotsSet.size) {
+        busySlotsEl.textContent = '';
+        return;
+      }
+      const list = Array.from(slotsSet).sort().join(', ');
+      busySlotsEl.textContent = `Занято на ${dateStr}: ${list}`;
+    }
+
+    async function refreshSlotsHint(dateStr) {
+      bookedTimesForDate = await fetchBookedTimes(dateStr);
+      updateBusyHint(dateStr, bookedTimesForDate);
+    }
+
+    if (bookingForm) {
+      const dateInput = bookingForm.querySelector('input[type="date"]');
+      const timeInput = bookingForm.querySelector('input[type="time"]');
+
+      if (dateInput && !dateInput.value) {
+        const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+        dateInput.value = tomorrow;
+      }
+
+      renderBookings();
+      if (dateInput && dateInput.value) {
+        refreshSlotsHint(dateInput.value);
+      }
+
+      if (dateInput) {
+        dateInput.addEventListener('change', () => refreshSlotsHint(dateInput.value));
+      }
+
+      let isSubmitting = false;
+
+      bookingForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isSubmitting) return;
+
+        const submitBtn = bookingForm.querySelector('button[type="submit"]');
+        const data = new FormData(bookingForm);
+
+        const payload = {
+          createdAt: new Date().toISOString(),
+          venue: VENUE_NAME,
+          name: (data.get('name') || '').toString().trim(),
+          phone: (data.get('phone') || '').toString().trim(),
+          date: (data.get('date') || '').toString(),
+          time: (data.get('time') || '').toString().slice(0, 5),
+          guests: (data.get('guests') || '').toString(),
+          source: SOURCE_NAME,
+        };
+
+        if (!payload.name || !payload.phone || !payload.date || !payload.time) {
+          setStatus('Заполните имя, телефон, дату и время.', true);
+          return;
+        }
+
+        if (!isOpenAt(payload.date, payload.time)) {
+          setStatus('В это время бар закрыт: Пн–Чт до 00:00, Пт–Вс до 03:00, открытие с 14:00.', true);
+          return;
+        }
+
+        isSubmitting = true;
+        if (submitBtn) submitBtn.disabled = true;
+        setStatus('Проверяем слот и отправляем заявку...');
+
+        try {
+          const latestSlots = await fetchBookedTimes(payload.date);
+          bookedTimesForDate = latestSlots;
+          updateBusyHint(payload.date, latestSlots);
+
+          if (latestSlots.has(payload.time)) {
+            setStatus(`Время ${payload.time} на ${payload.date} уже занято. Выберите другое время или дату.`, true);
+            if (timeInput) timeInput.focus();
+            return;
+          }
+
+          const res = await fetch(BOOKING_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+          });
+
+          const result = await res.json();
+
+          if (result.ok) {
+            bookedTimesForDate.add(payload.time);
+            updateBusyHint(payload.date, bookedTimesForDate);
+
+            const next = [{ ...payload, transport: 'записано в таблицу' }, ...readBookings()].slice(0, 10);
+            saveBookings(next);
+            renderBookings();
+            setStatus(`Столик на ${payload.date} в ${payload.time} успешно забронирован!`);
+          } else if (result.duplicate) {
+            bookedTimesForDate.add(payload.time);
+            updateBusyHint(payload.date, bookedTimesForDate);
+
+            const next = [{ ...payload, transport: 'отклонено: время занято' }, ...readBookings()].slice(0, 10);
+            saveBookings(next);
+            renderBookings();
+            setStatus(`Время ${payload.time} на ${payload.date} уже занято. Выберите другое время или дату.`, true);
+            if (timeInput) timeInput.focus();
+          } else {
+            setStatus(`Не удалось забронировать: ${result.error || 'ошибка таблицы'}`, true);
+          }
+        } catch (err) {
+          const next = [{ ...payload, transport: 'ошибка сети, сохранено локально' }, ...readBookings()].slice(0, 10);
+          saveBookings(next);
+          renderBookings();
+          setStatus('Ошибка связи с сервером. Проверьте интернет или настройки доступа в Google Apps Script.', true);
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+          isSubmitting = false;
+        }
+      });
+    }
+
+    if (clearBookingsBtn) {
+      clearBookingsBtn.addEventListener('click', () => {
+        saveBookings([]);
+        renderBookings();
+        setStatus('Локальный журнал очищен.');
+      });
+    }
+  </script>
+</body>
+</html>
