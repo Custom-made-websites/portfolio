@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Примерьте мебель до покупки</title>
+  <style>
+    :root {
+      --olive: #899065;
+      --olive-dark: #6d744d;
+      --ivory: #f3ede2;
+      --ivory-soft: rgba(243, 237, 226, 0.78);
+      --berry: #85383e;
+      --line: rgba(243, 237, 226, 0.30);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--olive);
+      color: var(--ivory);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .serif { font-family: Georgia, "Times New Roman", serif; }
+
+    .app {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 20px 56px;
+    }
+
+    .landing {
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      padding: 20px 0 36px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ivory-soft);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 2px;
+      height: 15px;
+      background: var(--berry);
+      display: block;
+    }
+
+    .landing__title {
+      margin: 0;
+      font-size: clamp(38px, 9.5vw, 62px);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    .landing__text {
+      margin: 0;
+      max-width: 34ch;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ivory-soft);
+    }
+
+    .landing__actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .cta-pill {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: var(--berry);
+      color: var(--ivory);
+      padding: 16px 28px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .price-link {
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      color: var(--ivory-soft);
+      padding: 0 0 6px;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .workspace { padding-top: 22px; }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .top__title { margin: 0; font-size: 18px; font-weight: 400; }
+
+    .top__actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+
+    .btn-sm {
+      appearance: none;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--olive-dark);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .btn-sm--berry {
+      background: var(--berry);
+      border-color: var(--berry);
+      color: var(--ivory);
+    }
+
+    .btn-sm:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 0 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .bar::-webkit-scrollbar { display: none; }
+
+    .bar__tools { display: flex; gap: 6px; flex-shrink: 0; }
+
+    .tool {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--olive-dark);
+      color: var(--ivory);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tool:active {
+      background: var(--berry);
+      border-color: var(--berry);
+    }
+
+    .link-btn {
+      appearance: none;
+      border: 0;
+      background: none;
+      color: var(--ivory-soft);
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      padding: 0 0 2px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 360px;
+      background: var(--olive-dark);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .stage__empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ivory-soft);
+    }
+
+    .stage__photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .piece {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 175px;
+      transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .piece.is-selected {
+      outline: 2px solid var(--ivory);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .piece img, .piece svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.24));
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin: 10px 0 8px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ivory-soft);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab.is-active {
+      color: var(--ivory);
+      border-color: var(--berry);
+      background: var(--berry);
+    }
+
+    .rail {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .rail::-webkit-scrollbar { display: none; }
+
+    .item-card {
+      flex: 0 0 146px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 9px;
+      background: var(--olive-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    .item-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--ivory-soft);
+    }
+
+    .item-card__sku {
+      color: var(--ivory);
+      border: 1px solid var(--line);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .item-card__title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .item-card__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .item-card__price { font-size: 11px; font-weight: 500; white-space: nowrap; }
+
+    .add-btn {
+      appearance: none;
+      border: 0;
+      background: var(--berry);
+      color: var(--ivory);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .meta-line {
+      min-height: 16px;
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--ivory-soft);
+      border-left: 2px solid var(--berry);
+      padding-left: 8px;
+    }
+
+    .order-box {
+      margin-top: 20px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--olive-dark);
+    }
+
+    .order-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .order-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 400;
+    }
+
+    .order-meta {
+      font-size: 12px;
+      color: var(--ivory-soft);
+    }
+
+    .order-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .order-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .order-empty {
+      padding: 14px;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--ivory-soft);
+      text-align: center;
+    }
+
+    .order-card {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--olive);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .order-card__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .order-card__sku {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ivory-soft);
+    }
+
+    .order-card__title {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .order-card__size {
+      font-size: 12px;
+      color: var(--ivory-soft);
+    }
+
+    .order-card__bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--olive-dark);
+      color: var(--ivory);
+      border-radius: 999px;
+      width: 24px;
+      height: 24px;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .order-card__sum {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .order-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .order-total {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--ivory);
+      color: var(--olive-dark);
+      font-weight: 600;
+    }
+
+    .status-line {
+      min-height: 16px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ivory-soft);
+    }
+
+    .pay-box {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--olive);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pay-box__title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .pay-box__text {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ivory-soft);
+      line-height: 1.45;
+    }
+
+    .pay-box__actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    details.drawer {
+      margin-top: 18px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+
+    details.drawer > summary {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--berry);
+      color: var(--ivory);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      list-style: none;
+    }
+
+    details.drawer > summary::-webkit-details-marker { display: none; }
+    details.drawer > summary::after { content: "↓"; font-size: 13px; }
+    details.drawer[open] > summary::after { content: "↑"; }
+
+    .drawer-list {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px;
+    }
+
+    .drawer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      background: var(--olive-dark);
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .drawer-row__info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .drawer-row__sku {
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--ivory-soft);
+    }
+
+    .drawer-row__price {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: 2px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--ivory);
+      color: var(--olive-dark);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .drawer-row__btns {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .drawer-row .tool {
+      background: var(--berry);
+      border-color: var(--berry);
+      color: var(--ivory);
+      font-weight: 600;
+      padding: 5px 10px;
+    }
+
+    .drawer-row .tool--order {
+      background: var(--ivory);
+      border-color: var(--ivory);
+      color: var(--olive-dark);
+      font-size: 10px;
+    }
+
+    .site-footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ivory-soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section id="landing" class="landing">
+      <div class="eyebrow">Визуализация по фото</div>
+      <h1 class="landing__title serif">Примерьте мебель<br />до покупки</h1>
+      <p class="landing__text">
+        Загрузите фото комнаты и расставьте позиции из прайса — так проще выбрать комплект под свой интерьер.
+      </p>
+      <div class="landing__actions">
+        <label class="cta-pill" for="roomInput">Загрузить фото комнаты</label>
+        <input id="roomInput" type="file" accept="image/*" hidden />
+        <a id="openOrderLink" href="#orderBox" class="price-link">Список заказа →</a>
+      </div>
+    </section>
+
+    <div id="appBody" class="workspace">
+      <header class="top">
+        <h2 class="top__title serif">Примерка мебели</h2>
+        <div class="top__actions">
+          <a href="#landing" class="btn-sm">Наверх</a>
+          <label class="btn-sm btn-sm--berry" for="roomInput">Новое фото</label>
+          <label class="btn-sm" for="customPieceInput">+ Свой PNG</label>
+          <input id="customPieceInput" type="file" accept="image/png,image/webp,image/*" hidden />
+          <button id="clearRoomBtn" type="button" class="btn-sm" hidden>Сбросить</button>
+        </div>
+      </header>
+
+      <div class="bar">
+        <div class="bar__tools">
+          <button id="scaleDownBtn" type="button" class="tool">− Размер</button>
+          <button id="scaleUpBtn" type="button" class="tool">+ Размер</button>
+          <button id="rotateLeftBtn" type="button" class="tool">↺</button>
+          <button id="rotateRightBtn" type="button" class="tool">↻</button>
+        </div>
+        <div class="bar__tools">
+          <button id="removePieceBtn" type="button" class="link-btn" hidden>Удалить</button>
+          <button id="clearPiecesBtn" type="button" class="link-btn" hidden>Очистить</button>
+        </div>
+      </div>
+
+      <div id="stage" class="stage">
+        <div id="stageEmpty" class="stage__empty">Загрузите фото комнаты, чтобы примерить мебель</div>
+        <img id="roomPhoto" class="stage__photo" alt="" hidden />
+      </div>
+
+      <div id="tabs" class="tabs" role="tablist"></div>
+      <div id="rail" class="rail"></div>
+      <p id="metaLine" class="meta-line"></p>
+
+      <section id="orderBox" class="order-box">
+        <div class="order-head">
+          <h2 class="order-title serif">Ваш заказ</h2>
+          <span id="orderMeta" class="order-meta">0 позиций</span>
+        </div>
+
+        <div class="order-actions">
+          <button id="sendSheetsBtn" type="button" class="btn-sm btn-sm--berry">Заказать</button>
+          <button id="clearOrderBtn" type="button" class="tool">Очистить</button>
+        </div>
+
+        <div id="orderList" class="order-list"></div>
+
+        <div class="order-foot">
+          <span id="orderCountText">Итого штук: 0</span>
+          <span id="orderTotalText" class="order-total">0 ₽</span>
+        </div>
+
+        <div id="payBox" class="pay-box" hidden>
+          <h3 class="pay-box__title serif">Оплата</h3>
+          <p id="paySummary" class="pay-box__text"></p>
+          <div class="pay-box__actions">
+            <button id="payBtn" type="button" class="btn-sm btn-sm--berry">Оплата</button>
+            <button id="backToCartBtn" type="button" class="btn-sm">Изменить заказ</button>
+          </div>
+        </div>
+
+        <div id="orderStatus" class="status-line">
+          Проверьте позиции и нажмите «Заказать», чтобы перейти к оплате.
+        </div>
+      </section>
+
+      <details id="priceDrawer" class="drawer">
+        <summary>Прайс и весь каталог (23 позиции)</summary>
+        <div id="drawerList" class="drawer-list"></div>
+      </details>
+
+      <footer class="site-footer">
+        Демо-версия: ссылка на оплату будет подключена при запуске проекта.
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxjDMDHccMBKybU_U1iWSc4XVVJIzz2cS64_JApQDiuNg3r5wPNqwOpqkcs1SniWf1q/exec";
+    const PAYMENT_URL = ""; // Подключается при запуске проекта
+
+    const CATEGORIES = [
+      "Все",
+      "Кровати",
+      "Диваны и кресла",
+      "Столы и стулья",
+      "Шкафы и хранение",
+      "Свет",
+      "Текстиль",
+    ];
+
+    const CATALOG = [
+      { id: "armchair-velvet", sku: "RF-AR-01", category: "Диваны и кресла", title: "Кресло велюр (бордо)", size: "88×92×98", price: 42000, img: "./assets/armchair-velvet.png" },
+      { id: "armchair-boucle", sku: "RF-AR-02", category: "Диваны и кресла", title: "Кресло буклё (крем/олива)", size: "84×88×90", price: 46500, img: "./assets/armchair-boucle.png" },
+      { id: "sofa-olive", sku: "RF-SF-04", category: "Диваны и кресла", title: "Диван прямой (олива)", size: "215×96×82", price: 84000, img: "./assets/sofa-olive.png" },
+      { id: "sofa-leather", sku: "RF-SF-05", category: "Диваны и кресла", title: "Диван кожа (коньяк)", size: "228×98×78", price: 112000, img: "./assets/sofa-leather.png" },
+      { id: "sofa-velvet-bordeaux", sku: "RF-SF-06", category: "Диваны и кресла", title: "Диван велюр (бордо)", size: "230×102×80", price: 96000, img: "./assets/sofa-velvet-bordeaux.png" },
+      { id: "swing-rattan", sku: "RF-SW-01", category: "Диваны и кресла", title: "Кресло-кокон (ротанг)", size: "105×105×195", price: 34500, img: "./assets/swing-rattan.png" },
+
+      { id: "table-set-emerald", sku: "RF-TB-04", category: "Столы и стулья", title: "Стол + 4 кресла", size: "320×120×76", price: 185000, img: "./assets/table-set-emerald.png" },
+      { id: "desk-walnut", sku: "RF-DK-01", category: "Столы и стулья", title: "Письменный стол (орех)", size: "160×72×78", price: 54000, img: "./assets/desk-walnut.png" },
+      { id: "barstool-walnut", sku: "RF-ST-01", category: "Столы и стулья", title: "Барный стул (орех)", size: "42×42×76", price: 14200, img: "./assets/barstool-walnut.png", galleryOnly: true },
+
+      { id: "chest-marble", sku: "RF-CH-01", category: "Шкафы и хранение", title: "Комод 3 ящика (мрамор)", size: "120×52×92", price: 66000, img: "./assets/chest-marble.png" },
+      { id: "nightstand-walnut", sku: "RF-NS-01", category: "Шкафы и хранение", title: "Тумба (орех)", size: "62×46×58", price: 26800, img: "./assets/nightstand-walnut.png" },
+      { id: "wardrobe-ivory", sku: "RF-WD-01", category: "Шкафы и хранение", title: "Шкаф 3-дв. (кость)", size: "148×58×215", price: 79000, img: "./assets/wardrobe-ivory.png" },
+      { id: "wardrobe-walnut", sku: "RF-WD-02", category: "Шкафы и хранение", title: "Шкаф 3-дв. (орех)", size: "148×58×215", price: 82500, img: "./assets/wardrobe-walnut.png" },
+      { id: "wardrobe-greige", sku: "RF-WD-03", category: "Шкафы и хранение", title: "Шкаф 2-дв. (беж)", size: "104×56×210", price: 64000, img: "./assets/wardrobe-greige.png" },
+      { id: "cabinet-olive", sku: "RF-WD-04", category: "Шкафы и хранение", title: "Шкаф 2-дв. (олива)", size: "105×46×122", price: 57500, img: "./assets/cabinet-olive.png" },
+
+      { id: "lamp-arc", sku: "RF-LP-04", category: "Свет", title: "Торшер дуговой", size: "165×205", price: 24900, img: "./assets/lamp-arc.png" },
+      { id: "pendant-glass", sku: "RF-PD-01", category: "Свет", title: "Люстра (3 плафона)", size: "до 150", price: 29500, img: "./assets/pendant-glass.png" },
+      { id: "lamp-tripod", sku: "RF-LP-05", category: "Свет", title: "Торшер-трипод (лён)", size: "Ø45×162", price: 19800, img: "./assets/lamp-tripod.png" },
+
+      { id: "curtains-brown", sku: "RF-CT-01", category: "Текстиль", title: "Шторы (шоколад)", size: "2×145×270", price: 14500, img: "./assets/curtains-brown.png" },
+      { id: "curtains-olive", sku: "RF-CT-02", category: "Текстиль", title: "Шторы (олива, лён)", size: "2×140×265", price: 12900, img: "./assets/curtains-olive.png" },
+
+      { id: "bed-velvet", sku: "RF-BD-01", category: "Кровати", title: "Кровать (какао)", size: "180×200", price: 78000, img: "./assets/bed-velvet.png" },
+      { id: "bed-iron", sku: "RF-BD-02", category: "Кровати", title: "Кровать (бронза)", size: "160×200", price: 69500, img: "./assets/bed-iron.png" },
+      { id: "bed-wood", sku: "RF-BD-03", category: "Кровати", title: "Кровать (дуб)", size: "160×200", price: 58000, img: "./assets/bed-wood.png" },
+    ];
+
+    const STORAGE_KEY = "rf_order_v1";
+    const customPieceInput = document.getElementById("customPieceInput");
+
+    const stage = document.getElementById("stage");
+    const stageEmpty = document.getElementById("stageEmpty");
+    const roomPhoto = document.getElementById("roomPhoto");
+    const roomInput = document.getElementById("roomInput");
+    const clearRoomBtn = document.getElementById("clearRoomBtn");
+    const tabsEl = document.getElementById("tabs");
+    const railEl = document.getElementById("rail");
+    const drawerList = document.getElementById("drawerList");
+    const metaLine = document.getElementById("metaLine");
+
+    const orderList = document.getElementById("orderList");
+    const orderMeta = document.getElementById("orderMeta");
+    const orderCountText = document.getElementById("orderCountText");
+    const orderTotalText = document.getElementById("orderTotalText");
+    const orderStatus = document.getElementById("orderStatus");
+    const payBox = document.getElementById("payBox");
+    const paySummary = document.getElementById("paySummary");
+
+    const sendSheetsBtn = document.getElementById("sendSheetsBtn");
+    const payBtn = document.getElementById("payBtn");
+    const backToCartBtn = document.getElementById("backToCartBtn");
+    const clearOrderBtn = document.getElementById("clearOrderBtn");
+
+    const removePieceBtn = document.getElementById("removePieceBtn");
+    const clearPiecesBtn = document.getElementById("clearPiecesBtn");
+    const scaleDownBtn = document.getElementById("scaleDownBtn");
+    const scaleUpBtn = document.getElementById("scaleUpBtn");
+    const rotateLeftBtn = document.getElementById("rotateLeftBtn");
+    const rotateRightBtn = document.getElementById("rotateRightBtn");
+
+    let activeCategory = "Все";
+    let roomUrl = null;
+    let selected = null;
+    let seq = 0;
+    let order = loadOrder();
+    let lastOrderId = "";
+    let lastOrderSum = 0;
+
+    const fmt = (n) => `${Number(n).toLocaleString("ru-RU")} ₽`;
+
+    function loadOrder() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveOrder() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(order));
+      } catch {}
+    }
+
+    function setStatus(msg) {
+      orderStatus.textContent = msg;
+    }
+
+    function makeOrderId() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+      const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+      return `ORD-${stamp}-${rand}`;
+    }
+
+    function addToOrder(item, qtyDelta = 1) {
+      if (!item || !item.sku) return;
+      const existing = order.find((row) => row.sku === item.sku);
+      if (existing) {
+        existing.qty += qtyDelta;
+        if (existing.qty <= 0) {
+          order = order.filter((row) => row.sku !== item.sku);
+        }
+      } else if (qtyDelta > 0) {
+        order.push({
+          id: item.id || item.sku,
+          sku: item.sku,
+          title: item.title,
+          size: item.size || "—",
+          price: Number(item.price || 0),
+          qty: qtyDelta,
+        });
+      }
+      payBox.hidden = true;
+      saveOrder();
+      renderOrder();
+    }
+
+    function renderOrder() {
+      orderList.innerHTML = "";
+
+      if (!order.length) {
+        const empty = document.createElement("div");
+        empty.className = "order-empty";
+        empty.textContent = "Пока пусто. Нажмите «+ На фото» или «В заказ» в прайсе.";
+        orderList.appendChild(empty);
+        orderMeta.textContent = "0 позиций";
+        orderCountText.textContent = "Итого штук: 0";
+        orderTotalText.textContent = "0 ₽";
+        return;
+      }
+
+      let totalQty = 0;
+      let totalSum = 0;
+
+      order.forEach((row) => {
+        const sum = row.price * row.qty;
+        totalQty += row.qty;
+        totalSum += sum;
+
+        const card = document.createElement("div");
+        card.className = "order-card";
+        card.innerHTML = `
+          <div class="order-card__top">
+            <div>
+              <div class="order-card__sku">${row.sku}</div>
+              <div class="order-card__title">${row.title}</div>
+              <div class="order-card__size">Размер: ${row.size} · ${fmt(row.price)} за шт.</div>
+            </div>
+            <button type="button" class="link-btn" data-act="del">Убрать</button>
+          </div>
+          <div class="order-card__bottom">
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" data-act="dec">−</button>
+              <span>${row.qty} шт.</span>
+              <button type="button" class="qty-btn" data-act="inc">+</button>
+            </div>
+            <span class="order-card__sum">${fmt(sum)}</span>
+          </div>
+        `;
+
+        card.querySelector('[data-act="dec"]').addEventListener("click", () => addToOrder(row, -1));
+        card.querySelector('[data-act="inc"]').addEventListener("click", () => addToOrder(row, 1));
+        card.querySelector('[data-act="del"]').addEventListener("click", () => {
+          order = order.filter((r) => r.sku !== row.sku);
+          payBox.hidden = true;
+          saveOrder();
+          renderOrder();
+        });
+
+        orderList.appendChild(card);
+      });
+
+      orderMeta.textContent = `${order.length} позиций`;
+      orderCountText.textContent = `Итого штук: ${totalQty}`;
+      orderTotalText.textContent = fmt(totalSum);
+    }
+
+    function buildRowsForSheet(orderId) {
+      const dateStr = new Date().toISOString().slice(0, 10);
+      return order.map((row) => [
+        dateStr,
+        row.sku,
+        row.title,
+        row.size,
+        row.qty,
+        row.price,
+        row.price * row.qty,
+        orderId,
+      ]);
+    }
+
+    function makeSvg(item) {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 220 140");
+      svg.innerHTML = `
+        <rect x="8" y="10" width="204" height="120" rx="12" fill="rgba(243,237,226,0.16)" stroke="#f3ede2" stroke-dasharray="6 4" />
+        <text x="110" y="64" text-anchor="middle" fill="#f3ede2" font-size="13" font-family="sans-serif">${item.sku}</text>
+        <text x="110" y="88" text-anchor="middle" fill="#f3ede2" font-size="11" font-family="sans-serif">${item.size} см</text>
+      `;
+      return svg;
+    }
+
+    function applyTransform(el) {
+      const x = Number(el.dataset.x || 50);
+      const y = Number(el.dataset.y || 50);
+      const s = Number(el.dataset.scale || 1);
+      const r = Number(el.dataset.rot || 0);
+      el.style.left = `${x}%`;
+      el.style.top = `${y}%`;
+      el.style.transform = `translate(-50%, -50%) scale(${s}) rotate(${r}deg)`;
+    }
+
+    function syncBar() {
+      const count = stage.querySelectorAll(".piece").length;
+      clearPiecesBtn.hidden = count === 0;
+      removePieceBtn.hidden = !selected;
+    }
+
+    function selectPiece(el) {
+      if (selected && selected !== el) selected.classList.remove("is-selected");
+      selected = el;
+      if (selected) {
+        selected.classList.add("is-selected");
+        const item = CATALOG.find((c) => c.id === selected.dataset.id);
+        metaLine.textContent = item
+          ? `${item.title} · ${item.sku} · ${item.size} см · ${fmt(item.price)}`
+          : (selected.dataset.label || "Свой объект");
+      } else {
+        metaLine.textContent = "";
+      }
+      syncBar();
+    }
+
+    function addPiece(item) {
+      const el = document.createElement("div");
+      el.className = "piece";
+      el.dataset.id = item.id || "";
+      el.dataset.label = item.title || "";
+      el.dataset.x = String(40 + ((seq++ * 8) % 24));
+      el.dataset.y = String(44 + ((seq * 6) % 18));
+      el.dataset.scale = "1";
+      el.dataset.rot = "0";
+
+      const img = document.createElement("img");
+      img.src = item.img;
+      img.alt = "";
+      img.draggable = false;
+      img.addEventListener("error", () => img.replaceWith(makeSvg(item)), { once: true });
+
+      el.appendChild(img);
+      applyTransform(el);
+
+      let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+      el.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        selectPiece(el);
+        dragging = true;
+        el.setPointerCapture(e.pointerId);
+        const r = stage.getBoundingClientRect();
+        sx = e.clientX; sy = e.clientY;
+        ox = (Number(el.dataset.x) / 100) * r.width;
+        oy = (Number(el.dataset.y) / 100) * r.height;
+      });
+      el.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const r = stage.getBoundingClientRect();
+        const nx = ((ox + (e.clientX - sx)) / r.width) * 100;
+        const ny = ((oy + (e.clientY - sy)) / r.height) * 100;
+        el.dataset.x = String(Math.max(6, Math.min(94, nx)));
+        el.dataset.y = String(Math.max(6, Math.min(94, ny)));
+        applyTransform(el);
+      });
+      const stop = () => { dragging = false; };
+      el.addEventListener("pointerup", stop);
+      el.addEventListener("pointercancel", stop);
+
+      stage.appendChild(el);
+      selectPiece(el);
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.role = "tab";
+        b.className = `tab${cat === activeCategory ? " is-active" : ""}`;
+        b.textContent = cat;
+        b.addEventListener("click", () => {
+          activeCategory = cat;
+          renderTabs();
+          renderRail();
+        });
+        tabsEl.appendChild(b);
+      });
+    }
+
+    function renderRail() {
+      railEl.innerHTML = "";
+      CATALOG
+        .filter((i) => !i.galleryOnly && (activeCategory === "Все" || i.category === activeCategory))
+        .forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "item-card";
+          card.innerHTML = `
+            <div>
+              <div class="item-card__top"><span class="item-card__sku">${item.sku}</span><span>${item.size}</span></div>
+              <p class="item-card__title">${item.title}</p>
+            </div>
+            <div class="item-card__foot">
+              <span class="item-card__price">${fmt(item.price)}</span>
+              <button type="button" class="add-btn">+ На фото</button>
+            </div>
+          `;
+          card.querySelector("button").addEventListener("click", () => {
+            addPiece(item);
+            addToOrder(item, 1);
+            setStatus(`Добавлено в заказ: ${item.sku}.`);
+          });
+          railEl.appendChild(card);
+        });
+    }
+
+    function renderDrawer() {
+      drawerList.innerHTML = "";
+      CATALOG.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "drawer-row";
+        row.innerHTML = `
+          <div class="drawer-row__info">
+            <span class="drawer-row__sku">${item.sku}${item.galleryOnly ? " · галерея" : ""}</span>
+            <span>${item.title}</span>
+            <span class="drawer-row__price">${fmt(item.price)}</span>
+          </div>
+          <div class="drawer-row__btns">
+            <button type="button" class="tool" data-act="stage">+</button>
+            <button type="button" class="tool tool--order" data-act="order">В заказ</button>
+          </div>
+        `;
+        row.querySelector('[data-act="stage"]').addEventListener("click", () => addPiece(item));
+        row.querySelector('[data-act="order"]').addEventListener("click", () => {
+          addToOrder(item, 1);
+          setStatus(`Добавлено в заказ: ${item.sku}.`);
+        });
+        drawerList.appendChild(row);
+      });
+    }
+
+    sendSheetsBtn.addEventListener("click", async () => {
+      if (!order.length) {
+        setStatus("Список заказа пуст.");
+        return;
+      }
+      const orderId = makeOrderId();
+      const totalSum = order.reduce((acc, row) => acc + row.price * row.qty, 0);
+      sendSheetsBtn.disabled = true;
+      setStatus(`Оформляем ${orderId}...`);
+
+      try {
+        await fetch(SHEETS_WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            source: "furniture",
+            orderId,
+            rows: buildRowsForSheet(orderId),
+          }),
+        });
+        lastOrderId = orderId;
+        lastOrderSum = totalSum;
+        paySummary.textContent = `Заказ ${orderId} оформлен · К оплате: ${fmt(totalSum)}.`;
+        payBox.hidden = false;
+        setStatus(`Заказ ${orderId} сохранён. Переходите к оплате.`);
+      } catch {
+        setStatus("Не удалось оформить заказ. Попробуйте ещё раз.");
+      } finally {
+        sendSheetsBtn.disabled = false;
+      }
+    });
+
+    payBtn.addEventListener("click", () => {
+      if (PAYMENT_URL) {
+        window.open(PAYMENT_URL, "_blank", "noopener,noreferrer");
+        return;
+      }
+      setStatus(`Демо-версия: ссылка на оплату по заказу ${lastOrderId || "—"} (${fmt(lastOrderSum)}) будет подключена при запуске проекта.`);
+    });
+
+    backToCartBtn.addEventListener("click", () => {
+      payBox.hidden = true;
+      setStatus("Проверьте позиции и нажмите «Заказать», чтобы перейти к оплате.");
+    });
+
+    clearOrderBtn.addEventListener("click", () => {
+      order = [];
+      lastOrderId = "";
+      lastOrderSum = 0;
+      payBox.hidden = true;
+      saveOrder();
+      renderOrder();
+      setStatus("Список заказа очищен.");
+    });
+
+    customPieceInput.addEventListener("change", () => {
+      const file = customPieceInput.files && customPieceInput.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      addPiece({ id: "", sku: "CUSTOM", size: "—", price: 0, title: file.name, img: url });
+      customPieceInput.value = "";
+      stage.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    roomInput.addEventListener("change", () => {
+      const file = roomInput.files && roomInput.files[0];
+      if (!file) return;
+      if (roomUrl) URL.revokeObjectURL(roomUrl);
+      roomUrl = URL.createObjectURL(file);
+      roomPhoto.src = roomUrl;
+      roomPhoto.hidden = false;
+      stageEmpty.hidden = true;
+      clearRoomBtn.hidden = false;
+      roomInput.value = "";
+      stage.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    clearRoomBtn.addEventListener("click", () => {
+      if (roomUrl) { URL.revokeObjectURL(roomUrl); roomUrl = null; }
+      roomPhoto.removeAttribute("src");
+      roomPhoto.hidden = true;
+      stageEmpty.hidden = false;
+      clearRoomBtn.hidden = true;
+      roomInput.value = "";
+    });
+
+    stage.addEventListener("pointerdown", () => selectPiece(null));
+
+    removePieceBtn.addEventListener("click", () => {
+      if (!selected) return;
+      selected.remove();
+      selectPiece(null);
+    });
+
+    clearPiecesBtn.addEventListener("click", () => {
+      stage.querySelectorAll(".piece").forEach((el) => el.remove());
+      selectPiece(null);
+    });
+
+    scaleDownBtn.addEventListener("click", () => {
+      if (!selected) return;
+      selected.dataset.scale = String(Math.max(0.35, Number(selected.dataset.scale || 1) - 0.12));
+      applyTransform(selected);
+    });
+
+    scaleUpBtn.addEventListener("click", () => {
+      if (!selected) return;
+      selected.dataset.scale = String(Math.min(2.6, Number(selected.dataset.scale || 1) + 0.12));
+      applyTransform(selected);
+    });
+
+    rotateLeftBtn.addEventListener("click", () => {
+      if (!selected) return;
+      selected.dataset.rot = String(Number(selected.dataset.rot || 0) - 15);
+      applyTransform(selected);
+    });
+
+    rotateRightBtn.addEventListener("click", () => {
+      if (!selected) return;
+      selected.dataset.rot = String(Number(selected.dataset.rot || 0) + 15);
+      applyTransform(selected);
+    });
+
+    renderTabs();
+    renderRail();
+    renderDrawer();
+    renderOrder();
+  </script>
+</body>
+</html>
