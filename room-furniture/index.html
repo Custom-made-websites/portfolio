@@ -21,10 +21,16 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--olive);
       color: var(--ivory);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      background-color: var(--olive);
+      background-image:
+        radial-gradient(circle at 90% 6%, rgba(243, 237, 226, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 8% 30%, rgba(133, 56, 62, 0.18) 0%, transparent 38%),
+        linear-gradient(rgba(243, 237, 226, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(243, 237, 226, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
     }
 
     .serif { font-family: Georgia, "Times New Roman", serif; }
@@ -36,13 +42,30 @@
     }
 
     .landing {
-      min-height: 60vh;
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 18px;
-      padding: 20px 0 36px;
+      justify-content: flex-start;
+      gap: 14px;
+      padding: 24px 0 30px;
       border-bottom: 1px solid var(--line);
+    }
+
+    /* Декоративная интерьерная арка в цветах палитры */
+    .landing::after {
+      content: "";
+      position: absolute;
+      right: -36px;
+      bottom: 12px;
+      width: 220px;
+      height: 270px;
+      border-radius: 999px 999px 0 0;
+      border: 1px solid rgba(243, 237, 226, 0.24);
+      background:
+        radial-gradient(circle at 50% 35%, rgba(243, 237, 226, 0.10), transparent 68%),
+        linear-gradient(180deg, rgba(133, 56, 62, 0.12), transparent 65%);
+      pointer-events: none;
     }
 
     .eyebrow {
@@ -53,6 +76,8 @@
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--ivory-soft);
+      position: relative;
+      z-index: 1;
     }
 
     .eyebrow::before {
@@ -65,26 +90,56 @@
 
     .landing__title {
       margin: 0;
-      font-size: clamp(38px, 9.5vw, 62px);
+      font-size: clamp(36px, 9.5vw, 60px);
       font-weight: 400;
       line-height: 1.05;
       letter-spacing: -0.01em;
+      position: relative;
+      z-index: 1;
     }
 
     .landing__text {
       margin: 0;
       max-width: 34ch;
-      font-size: 17px;
+      font-size: 16px;
       line-height: 1.5;
       color: var(--ivory-soft);
+      position: relative;
+      z-index: 1;
     }
 
     .landing__actions {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 18px;
-      margin-top: 8px;
+      gap: 14px;
+      margin-top: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .landing__steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: 4px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ivory-soft);
+      position: relative;
+      z-index: 1;
+    }
+
+    .landing__steps span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .landing__steps b {
+      color: var(--ivory);
+      font-weight: 600;
     }
 
     .cta-pill {
@@ -93,7 +148,7 @@
       border-radius: 999px;
       background: var(--berry);
       color: var(--ivory);
-      padding: 16px 28px;
+      padding: 15px 26px;
       font-size: 13px;
       font-weight: 500;
       letter-spacing: 0.16em;
@@ -118,18 +173,18 @@
       cursor: pointer;
     }
 
-    .workspace { padding-top: 22px; }
+    .workspace { padding-top: 20px; }
 
     .top {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 10px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--line);
     }
 
-    .top__title { margin: 0; font-size: 18px; font-weight: 400; }
+    .top__title { margin: 0; font-size: 20px; font-weight: 400; }
 
     .top__actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
 
@@ -205,9 +260,16 @@
       width: 100%;
       aspect-ratio: 4 / 3;
       max-height: 360px;
-      background: var(--olive-dark);
-      border: 1px solid var(--line);
-      border-radius: 14px;
+      background-color: rgba(109, 116, 77, 0.55);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(243, 237, 226, 0.045) 0px,
+        rgba(243, 237, 226, 0.045) 2px,
+        transparent 2px,
+        transparent 16px
+      );
+      border: 1.5px dashed rgba(243, 237, 226, 0.45);
+      border-radius: 16px;
       overflow: hidden;
       touch-action: none;
     }
@@ -651,6 +713,11 @@
         <input id="roomInput" type="file" accept="image/*" hidden />
         <a id="openOrderLink" href="#orderBox" class="price-link">Список заказа →</a>
       </div>
+      <div class="landing__steps">
+        <span><b>01</b> Фото комнаты</span>
+        <span><b>02</b> Примерка</span>
+        <span><b>03</b> Заказ</span>
+      </div>
     </section>
 
     <div id="appBody" class="workspace">
@@ -732,7 +799,7 @@
 
   <script>
     const SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxjDMDHccMBKybU_U1iWSc4XVVJIzz2cS64_JApQDiuNg3r5wPNqwOpqkcs1SniWf1q/exec";
-    const PAYMENT_URL = ""; // Подключается при запуске проекта
+    const PAYMENT_URL = "";
 
     const CATEGORIES = [
       "Все",
